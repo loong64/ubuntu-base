@@ -102,7 +102,7 @@ parts:
 
             # livecd-rootfs/live-build/auto/build:L257-264
             chroot chroot env DEBIAN_FRONTEND=noninteractive \
-              apt-get -y purge initramfs-tools busybox-initramfs landscape-common
+              apt-get -y purge initramfs-tools landscape-common
             rm -f chroot/boot/initrd.img-*
 
             # livecd-rootfs/live-build/auto/build:L268-271
