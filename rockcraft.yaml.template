@@ -32,17 +32,16 @@ parts:
             - SUBPROJECT: "minimized"
             - LB_DISTRIBUTION: __SUITE__
             - SERIAL: __SERIAL__
-            - X86_LB_PARENT_MIRROR_BINARY: "http://archive.ubuntu.com/ubuntu/"
-            - X86_LB_PARENT_MIRROR_BINARY_SECURITY: "http://security.ubuntu.com/ubuntu/"
+            - MAIN_LB_PARENT_MIRROR_BINARY: "http://archive.ubuntu.com/ubuntu/"
+            - MAIN_LB_PARENT_MIRROR_BINARY_SECURITY: "http://security.ubuntu.com/ubuntu/"
             - PORT_LB_PARENT_MIRROR_BINARY: "http://ports.ubuntu.com/ubuntu-ports/"
             - PORT_LB_PARENT_MIRROR_BINARY_SECURITY: "http://ports.ubuntu.com/ubuntu-ports/"
         plugin: nil
         override-build: |
-            # Prepare the environmental variables for configure_universe
             case "${CRAFT_ARCH_BUILD_FOR}" in
-              amd64|i386)
-                export LB_PARENT_MIRROR_BINARY="${X86_LB_PARENT_MIRROR_BINARY}"
-                export LB_PARENT_MIRROR_BINARY_SECURITY="${X86_LB_PARENT_MIRROR_BINARY_SECURITY}"
+              amd64|arm64|i386)
+                export LB_PARENT_MIRROR_BINARY="${MAIN_LB_PARENT_MIRROR_BINARY}"
+                export LB_PARENT_MIRROR_BINARY_SECURITY="${MAIN_LB_PARENT_MIRROR_BINARY_SECURITY}"
               ;;
               *)
                 export LB_PARENT_MIRROR_BINARY="${PORT_LB_PARENT_MIRROR_BINARY}"
@@ -52,7 +51,7 @@ parts:
 
             # The following script references the `live-build/auto/build` script in package `livecd-rootfs`
             mkdir chroot
-            debootstrap --arch=${CRAFT_ARCH_BUILD_FOR} --components=main,restricted --variant=minbase ${LB_DISTRIBUTION} chroot
+            debootstrap --arch=${CRAFT_ARCH_BUILD_FOR} --components=main,restricted --variant=minbase ${LB_DISTRIBUTION} chroot ${LB_PARENT_MIRROR_BINARY}
             . ./scripts/functions
 
             echo "LANG=C.UTF-8" > chroot/etc/default/locale
