@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:28021fccac8102f68bc888c66ff145e7295cdc3dae6a3faccb0ec34ddce7f4d5",
+      "size": 1270
+    }
+  ]
+}
