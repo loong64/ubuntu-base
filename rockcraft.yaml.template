@@ -17,6 +17,9 @@ platforms:
     ppc64el:
     riscv64:
     s390x:
+    loong64:
+        build-on: [amd64, arm64, loong64]
+        build-for: [loong64]
 
 entrypoint-command: '[ /bin/bash ]'
 
@@ -36,12 +39,17 @@ parts:
             - MAIN_LB_PARENT_MIRROR_BINARY_SECURITY: "http://security.ubuntu.com/ubuntu/"
             - PORT_LB_PARENT_MIRROR_BINARY: "http://ports.ubuntu.com/ubuntu-ports/"
             - PORT_LB_PARENT_MIRROR_BINARY_SECURITY: "http://ports.ubuntu.com/ubuntu-ports/"
+            - LOONG64_LB_PARENT_MIRROR_BINARY: "http://mirrors.loong64.com/ubuntu/"
         plugin: nil
         override-build: |
             case "${CRAFT_ARCH_BUILD_FOR}" in
               amd64|arm64|i386)
                 export LB_PARENT_MIRROR_BINARY="${MAIN_LB_PARENT_MIRROR_BINARY}"
                 export LB_PARENT_MIRROR_BINARY_SECURITY="${MAIN_LB_PARENT_MIRROR_BINARY_SECURITY}"
+              ;;
+              loong64)
+                export LB_PARENT_MIRROR_BINARY="${LOONG64_LB_PARENT_MIRROR_BINARY}"
+                export LB_PARENT_MIRROR_BINARY_SECURITY="${LOONG64_LB_PARENT_MIRROR_BINARY}"
               ;;
               *)
                 export LB_PARENT_MIRROR_BINARY="${PORT_LB_PARENT_MIRROR_BINARY}"
@@ -51,7 +59,17 @@ parts:
 
             # The following script references the `live-build/auto/build` script in package `livecd-rootfs`
             mkdir chroot
-            debootstrap --arch=${CRAFT_ARCH_BUILD_FOR} --components=main,restricted --variant=minbase ${LB_DISTRIBUTION} chroot ${LB_PARENT_MIRROR_BINARY}
+            if [ "${CRAFT_ARCH_BUILD_FOR}" = "loong64" ]; then
+                # Loong64 marks the essential coreutils package as Priority: optional,
+                # so debootstrap misses it; add it to the required set explicitly.
+                resoluteScript="$PWD/resolute-loong64"
+                sed 's/required="$(get_debs Priority: required)"/required="$(get_debs Priority: required) coreutils"/' \
+                    /usr/share/debootstrap/scripts/resolute > "$resoluteScript"
+                debootstrap --keyring="$PWD/ubuntu-loong64-archive-keyring.gpg" --arch=${CRAFT_ARCH_BUILD_FOR} --components=main,restricted --variant=minbase ${LB_DISTRIBUTION} chroot ${LB_PARENT_MIRROR_BINARY} "$resoluteScript"
+                install -D -m 0644 ./ubuntu-loong64-archive-keyring.gpg chroot/usr/share/keyrings/ubuntu-loong64-archive-keyring.gpg
+            else
+                debootstrap --arch=${CRAFT_ARCH_BUILD_FOR} --components=main,restricted --variant=minbase ${LB_DISTRIBUTION} chroot ${LB_PARENT_MIRROR_BINARY}
+            fi
             . ./scripts/functions
 
             echo "LANG=C.UTF-8" > chroot/etc/default/locale

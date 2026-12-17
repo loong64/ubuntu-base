@@ -81,17 +81,17 @@ EOF
 ## See the sources.list(5) manual page for further settings.
 Types: deb
 URIs: $LB_PARENT_MIRROR_BINARY
-Suites: $LB_DISTRIBUTION $LB_DISTRIBUTION-updates $LB_DISTRIBUTION-backports
+Suites: $LB_DISTRIBUTION
 Components: main universe restricted multiverse
-Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+Signed-By: /usr/share/keyrings/ubuntu-loong64-archive-keyring.gpg
 
 ## Ubuntu security updates. Aside from URIs and Suites,
 ## this should mirror your choices in the previous section.
-Types: deb
-URIs: $LB_PARENT_MIRROR_BINARY_SECURITY
-Suites: $LB_DISTRIBUTION-security
-Components: main universe restricted multiverse
-Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+#Types: deb
+#URIs: $LB_PARENT_MIRROR_BINARY_SECURITY
+#Suites: $LB_DISTRIBUTION-security
+#Components: main universe restricted multiverse
+#Signed-By: /usr/share/keyrings/ubuntu-loong64-archive-keyring.gpg
 EOF
 
 }
