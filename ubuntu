@@ -1,0 +1,16 @@
+# see https://github.com/loong64/ubuntu-base
+# see also https://wiki.ubuntu.com/Releases#Current
+
+Maintainers: 吴小白 <296015668@qq.com>
+GitRepo: https://github.com/loong64/ubuntu-base
+GitCommit: 14018a8c01a1951757e57959a10fdcc28addbdaf
+Builder: oci-import
+File: index.json
+
+# 20261218 (resolute)
+Tags: 26.04, resolute-20261218, resolute, latest
+Architectures: loong64
+Directory: oci
+# https://github.com/loong64/ubuntu-base/tree/?h=dist-resolute-loong64-20261218-14018a8c
+loong64-GitFetch: refs/tags/dist-resolute-loong64-20261218-14018a8c
+loong64-GitCommit: 14018a8c01a1951757e57959a10fdcc28addbdaf
